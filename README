@@ -1,0 +1,48 @@
+Put-Call Parity Arbitrage Detector
+This real-time options arbitrage detection system monitors stock option chains and identifies put-call parity violations
+that may represent arbitrage opportunities. The system leverages the Schwab API to stream live market data, performs
+continuous put-call parity calculations across multiple strike prices and expiration dates, and generates comprehensive
+reports on detected opportunities. Users can select any optionable stock ticker, and the system will automatically
+validate the ticker, check for option availability, and run a 5-minute monitoring session with minute-by-minute
+analysis.
+The detector implements the put-call parity formula (C - P = S - K×e^(-r×t)) to identify mispricings in the options
+market. It features intelligent option chain parsing, real-time arbitrage detection with configurable thresholds, strike
+price distribution analysis, and detailed session summaries. The system is designed for educational purposes to
+demonstrate financial engineering concepts, algorithmic trading strategies, and real-time data processing
+using professional-grade APIs.
+
+
+Installation & Requirements
+
+Prerequisites:
+- Python 3.11 or higher
+- Charles Schwab Developer Account with API credentials
+- Active Schwab brokerage account
+
+
+Required Python Packages:
+- pip install schwabdev python-dotenv
+
+Environment Setup:
+- Create a .env file in the project root with your Schwab API credentials:
+    - SCHWAB_APP_KEY=your_app_key_here
+    - SCHWAB_SECRET=your_secret_key_here
+
+Running the Program:
+- python main.py
+
+Follow the prompts to enter a stock ticker symbol (e.g., AAPL, TSLA, SPY).
+The system will validate the ticker, confirm option availability, and begin monitoring for arbitrage opportunities.
+
+
+Disclaimer
+EDUCATIONAL PURPOSES ONLY: This software is provided for educational and research purposes only. It is not intended to
+provide financial, investment, or trading advice. The detection of theoretical arbitrage opportunities does not
+guarantee profitable trades in practice due to transaction costs, bid-ask spreads, execution
+risk, and market efficiency.
+
+NO LIABILITY: The author assumes no responsibility or liability for any financial losses, damages, or consequences
+arising from the use of this software. Trading options and securities involves substantial risk of loss and is not
+suitable for all investors. Always consult with a qualified financial advisor before making any investment decisions.
+USE AT YOUR OWN RISK: By using this software, you acknowledge that you understand the risks involved in options
+trading and that any trading decisions you make are solely your own responsibility.
