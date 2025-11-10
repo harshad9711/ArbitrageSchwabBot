@@ -78,7 +78,7 @@ def validate_ticker(client: schwabdev.Client, ticker: str) -> Tuple[bool, str]:
         elif response.status_code == 404:
             return False, f"Ticker {ticker} not found"
         else:
-            return False, f"API error: {response.status_code}"
+            return False, f"Client error: {response.status_code}"
 
     except Exception as e:
         return False, f"Error validating ticker: {str(e)}"

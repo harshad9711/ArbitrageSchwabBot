@@ -6,7 +6,7 @@ Uses the parity_calculator module for mathematical calculations.
 """
 
 from typing import Dict, List, Tuple
-from .put_call_parity_calculator import (calculate_put_call_parity, days_to_years, percentage_to_decimal)
+from .put_call_parity_calculator import (calculate_put_call_parity_european, days_to_years, percentage_to_decimal)
 
 
 def detect_arbitrage(option_pair: Dict, interest_rate: float, threshold: float = 0.50) -> Tuple[bool, Dict]:
@@ -33,7 +33,7 @@ def detect_arbitrage(option_pair: Dict, interest_rate: float, threshold: float =
 
     interest_rate = percentage_to_decimal(interest_rate)
 
-    parity_calc = calculate_put_call_parity(
+    parity_calc = calculate_put_call_parity_european(
         call_price=call_price,
         put_price=put_price,
         stock_price=stock_price,

@@ -19,7 +19,69 @@ import math
 from typing import Dict
 
 
-def calculate_put_call_parity(
+def calculate_put_call_parity_american(
+        call_price: float,
+        put_price: float,
+        stock_price: float,
+        strike_price: float,
+        risk_free_rate: float,
+        time_to_expiration: float
+) -> Dict[str, float]:
+    """
+    Calculate put-call parity components and differences for american options.
+
+    This function performs the core put-call parity calculation:
+    - Inner portion: C - P (actual difference between call and put)
+    - Left side: S - K (the difference between the stock price and strike price of contracts)
+    - Right side: S - K*e^(-r*t) (theoretical difference based on parity)
+
+    :param call_price: Call option price (typically the mark/mid price)
+    :param put_price: Put option price (typically the mark/mid price)
+    :param stock_price: Current underlying stock price
+    :param strike_price: Option strike price
+    :param risk_free_rate: Annual risk-free interest rate (as decimal, e.g., 0.05)
+    :param time_to_expiration: Time to expiration in years (days/365)
+    :return: Dictionaru that maps strings to floats denoting each part of the inequality expression.
+    """
+    # Calculate middle portion of inequality: C - P
+    middle_portion = call_price - put_price
+
+    # Calculate right side: S - K * e^(-r*t)
+    # This is what the difference SHOULD be according to put-call parity
+    discount_factor = math.exp(-risk_free_rate * time_to_expiration)
+    present_value_strike = strike_price * discount_factor
+    right_side = stock_price - present_value_strike
+
+    # Calculate left side: S - K
+    left_side = stock_price - strike_price
+    percent_difference = 0
+
+    if middle_portion < left_side:
+        # Calculate the difference (potential arbitrage opportunity)
+        # If this is significantly non-zero, parity is violated
+        parity_difference = left_side - middle_portion
+        abs_difference = abs(parity_difference)
+
+        # Calculate percentage difference relative to stock price
+        # This helps normalize the difference across different stock prices
+        percent_difference = (abs_difference / stock_price) * 100 if stock_price > 0 else 0
+
+    elif middle_portion > right_side:
+        parity_difference = middle_portion - right_side
+        abs_difference = abs(parity_difference)
+        percent_difference = (abs_difference / stock_price) * 100 if stock_price > 0 else 0
+
+    return {
+        'left_side': left_side,
+        'right_side': right_side,
+        'middle_portion': middle_portion,
+        'parity_difference': parity_difference,
+        'abs_difference': abs_difference,
+        'percent_difference': percent_difference
+    }
+
+
+def calculate_put_call_parity_european(
         call_price: float,
         put_price: float,
         stock_price: float,
@@ -76,6 +138,8 @@ def calculate_put_call_parity(
         'abs_difference': abs_difference,
         'percent_difference': percent_difference
     }
+
+
 
 
 def calculate_discount_factor(risk_free_rate: float, time_to_expiration: float) -> float:
